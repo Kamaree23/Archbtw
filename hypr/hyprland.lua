@@ -71,11 +71,11 @@ local menu = "rofi -modi drun,run,filebrowser,recursivebrowser -show drun"
 -- Or execute your favorite apps at launch like this:
 --
 hl.on("hyprland.start", function()
-	hl.exec_cmd("dev.ftb.ftb-app",{workspace = "4 silent"})
+	hl.exec_cmd("brave",{workspace = "2 silent"})
+	hl.exec_cmd("dev.ftb.ftb-app & steam",{workspace = "4"})
 	hl.exec_cmd("ghostty",{workspace = "1 silent"})
-	hl.exec_cmd("steam",{workspace = "4 silent"})
 	hl.exec_cmd("nm-applet")
-	hl.exec_cmd("waybar & hyprpaper & brave & swaync")
+	hl.exec_cmd("waybar & hyprpaper & swaync")
 	hl.dispatch(hl.dsp.focus({ workspace = "1" }))
     hl.exec_cmd("xrandr --output HDMI-A-1 --primary")
 end)
