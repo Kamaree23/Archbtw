@@ -28,7 +28,6 @@ hl.monitor({
 	bitdepth = 10,
 	sdrbrightness = 3,
 	sdrsaturation = 1,
-
 })
 
 hl.monitor({
@@ -38,7 +37,6 @@ hl.monitor({
 	scale = "auto",
 	cm = "auto",
 	bitdepth = 8,
-
 })
 hl.workspace_rule({
 	workspace = "1",
@@ -47,10 +45,10 @@ hl.workspace_rule({
 	persistent = true,
 })
 hl.config({
-    misc = {
-        session_lock_xray = true,
-        session_lock_blur = true,
-    },
+	misc = {
+		session_lock_xray = true,
+		session_lock_blur = true,
+	},
 })
 ---------------------
 ---- MY PROGRAMS ----
@@ -71,13 +69,13 @@ local menu = "rofi -modi drun,run,filebrowser,recursivebrowser -show drun"
 -- Or execute your favorite apps at launch like this:
 --
 hl.on("hyprland.start", function()
-	hl.exec_cmd("brave",{workspace = "2 silent"})
-	hl.exec_cmd("dev.ftb.ftb-app & steam",{workspace = "4"})
-	hl.exec_cmd("ghostty",{workspace = "1 silent"})
+	hl.exec_cmd("brave", { workspace = "2 silent" })
+	hl.exec_cmd("dev.ftb.ftb-app & steam", { workspace = "4" })
+	hl.exec_cmd("ghostty", { workspace = "1 silent" })
 	hl.exec_cmd("nm-applet")
 	hl.exec_cmd("waybar & hyprpaper & swaync")
 	hl.dispatch(hl.dsp.focus({ workspace = "1" }))
-    hl.exec_cmd("xrandr --output HDMI-A-1 --primary")
+	hl.exec_cmd("xrandr --output HDMI-A-1 --primary")
 end)
 
 -------------------------------
@@ -299,22 +297,26 @@ hl.bind(
 	hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'")
 )
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
-hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("hyprlock"))
+hl.bind(mainMod .. " + SHIFT + L", hl.dsp.exec_cmd("hyprlock"))
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + D", hl.dsp.exec_cmd("pkill -x rofi ||" .. menu))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
+hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd([[grim -g "$(slurp)" - | wl-copy]]))
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit")) -- dwindle only
 hl.bind(mainMod .. " + I", hl.dsp.exec_cmd("~/.config/waybar/launch.sh"))
 
 -- Move focus with mainMod + arrow keys
-hl.bind(mainMod .. " + left", hl.dsp.focus({ direction = "left" }))
-hl.bind(mainMod .. " + right", hl.dsp.focus({ direction = "right" }))
-hl.bind(mainMod .. " + up", hl.dsp.focus({ direction = "up" }))
-hl.bind(mainMod .. " + down", hl.dsp.focus({ direction = "down" }))
-hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({
-    action = "toggle",
-    mode = "fullscreen",
-}))-- Switch workspaces with mainMod + [0-9]
+hl.bind(mainMod .. " + h", hl.dsp.focus({ direction = "left" }))
+hl.bind(mainMod .. " + l", hl.dsp.focus({ direction = "right" }))
+hl.bind(mainMod .. " + k", hl.dsp.focus({ direction = "up" }))
+hl.bind(mainMod .. " + j", hl.dsp.focus({ direction = "down" }))
+hl.bind(
+	mainMod .. " + F",
+	hl.dsp.window.fullscreen({
+		action = "toggle",
+		mode = "fullscreen",
+	})
+) -- Switch workspaces with mainMod + [0-9]
 -- Move active window to a workspace with mainMod + SHIFT + [0-9]
 for i = 1, 10 do
 	local key = i % 10 -- 10 maps to key 0
@@ -324,7 +326,7 @@ end
 
 -- Example special workspace (scratchpad)
 hl.bind(mainMod .. " + S", hl.dsp.workspace.toggle_special("magic"))
-hl.bind(mainMod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:magic" }))
+hl.bind(mainMod .. " + SHIFT + A", hl.dsp.window.move({ workspace = "special:magic" }))
 
 -- Scroll through existing workspaces with mainMod + scroll
 hl.bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
