@@ -414,3 +414,11 @@ hl.window_rule({
 	move = "20 monitor_h-120",
 	float = true,
 })
+
+hl.window_rule({
+	match = {
+		class = "^steam_app_.*$|^battle\\.net\\.exe$",
+	},
+	workspace = "5",
+	monitor = "HDMI-A-1",
+})
