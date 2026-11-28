@@ -73,6 +73,8 @@ hl.on("hyprland.start", function()
 	hl.exec_cmd("dev.ftb.ftb-app & steam", { workspace = "4" })
 	hl.exec_cmd("ghostty", { workspace = "1 silent" })
 	hl.exec_cmd("nm-applet")
+	hl.exec_cmd("wl-paste --type text --watch cliphist store")
+	hl.exec_cmd("wl-paste --type image --watch cliphist store")
 	hl.exec_cmd("waybar & hyprpaper & swaync")
 	hl.dispatch(hl.dsp.focus({ workspace = "1" }))
 	hl.exec_cmd("xrandr --output HDMI-A-1 --primary")
@@ -298,12 +300,13 @@ hl.bind(
 )
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + SHIFT + L", hl.dsp.exec_cmd("hyprlock"))
-hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
+hl.bind(mainMod .. " + SHIFT + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + D", hl.dsp.exec_cmd("pkill -x rofi ||" .. menu))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd([[grim -g "$(slurp)" - | wl-copy]]))
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit")) -- dwindle only
 hl.bind(mainMod .. " + I", hl.dsp.exec_cmd("~/.config/waybar/launch.sh"))
+hl.bind("SUPER + V", hl.dsp.exec_cmd("cliphist list | rofi -dmenu | cliphist decode | wl-copy"))
 
 -- Move focus with mainMod + arrow keys
 hl.bind(mainMod .. " + h", hl.dsp.focus({ direction = "left" }))
