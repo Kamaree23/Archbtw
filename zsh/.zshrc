@@ -112,6 +112,7 @@ source $ZSH/oh-my-zsh.sh
 #
 # Example aliases
   alias ls="ls --color=auto -lah"
+  alias hypconf="nvim ~/.config/hypr/hyprland.lua"
   alias spsu="sudo pacman -Syu"
   alias sps="sudo pacman -S"
   alias nzh="nvim ~/.zshrc"

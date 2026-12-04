@@ -1,7 +1,7 @@
 [
     {
         "name": "gaming-bar",
-        "output": "HDMI-A-1",
+        "output": "DP-2",
         // "layer": "overlay",
         // "mode": "overlay", 
 	"layer": "top",
