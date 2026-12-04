@@ -20,14 +20,14 @@
 
 -- See https://wiki.hypr.land/configuring/core/monitors/
 hl.monitor({
-	output = "HDMI-A-1",
+	output = "DP-2",
 	mode = "2560x1440@144.00Hz",
 	position = "0x0",
 	scale = "auto",
-	cm = "hdr",
+	cm = "srgb",
 	bitdepth = 10,
-	sdrbrightness = 3,
-	sdrsaturation = 1,
+	sdrbrightness = 1,
+	sdrsaturation = 1.2,
 })
 
 hl.monitor({
@@ -40,7 +40,7 @@ hl.monitor({
 })
 hl.workspace_rule({
 	workspace = "1",
-	monitor = "HDMI-A-1",
+	monitor = "DP-2",
 	default = true,
 	persistent = true,
 })
@@ -77,7 +77,7 @@ hl.on("hyprland.start", function()
 	hl.exec_cmd("wl-paste --type image --watch cliphist store")
 	hl.exec_cmd("waybar & hyprpaper & swaync")
 	hl.dispatch(hl.dsp.focus({ workspace = "1" }))
-	hl.exec_cmd("xrandr --output HDMI-A-1 --primary")
+	hl.exec_cmd("xrandr --output DP-2 --primary")
 end)
 
 -------------------------------
@@ -410,6 +410,7 @@ hl.window_rule({
 -- overlayLayerRule:set_enabled(false)
 
 -- Hyprland-run windowrule
+
 hl.window_rule({
 	name = "move-hyprland-run",
 	match = { class = "hyprland-run" },
@@ -423,5 +424,10 @@ hl.window_rule({
 		class = "^steam_app_.*$|^battle\\.net\\.exe$",
 	},
 	workspace = "5",
-	monitor = "HDMI-A-1",
+	monitor = "DP-2",
 })
+
+
+
+
+--greetd sway junk is on /etc!!!! aka login manager
