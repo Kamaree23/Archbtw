@@ -19,25 +19,29 @@
 ------------------
 
 -- See https://wiki.hypr.land/configuring/core/monitors/
-hl.monitor({
-	output = "DP-2",
-	mode = "2560x1440@144.00Hz",
-	position = "0x0",
-	scale = "auto",
-	cm = "srgb",
-	bitdepth = 10,
-	sdrbrightness = 1,
-	sdrsaturation = 1.2,
-})
+--
+--
+-- Standard setup
+-- hl.monitor({
+-- 	output = "dp-2",
+-- 	mode = "2560x1440@144.00hz",
+-- 	position = "0x0",
+-- 	scale = "auto",
+-- 	cm = "srgb",
+-- 	bitdepth = 10,
+-- 	sdrbrightness = 1,
+-- 	sdrsaturation = 1.2,
+-- })
+-- hl.monitor({
+-- 	output = "DP-3",
+-- 	mode = "2560x1080@200.01Hz",
+-- 	position = "2560x0",
+-- 	scale = "auto",
+-- 	cm = "auto",
+-- 	bitdepth = 8,
+-- })
+--END standard
 
-hl.monitor({
-	output = "DP-3",
-	mode = "2560x1080@200.01Hz",
-	position = "2560x0",
-	scale = "auto",
-	cm = "auto",
-	bitdepth = 8,
-})
 hl.workspace_rule({
 	workspace = "1",
 	monitor = "DP-2",
@@ -50,13 +54,91 @@ hl.config({
 		session_lock_blur = true,
 	},
 })
+
+--TRIPLE MONITOR SETUP
+-- Left monitor
+hl.monitor({
+    output = "HDMI-A-1",
+    mode = "1920x1080@100.00Hz",
+    position = "0x0",
+    scale = 1,
+})
+
+-- Center monitor
+hl.monitor({
+    output = "DP-2",
+    mode = "2560x1440@144.00Hz",
+    position = "1920x0",
+    scale = 1,
+    cm = "srgb",
+    bitdepth = 10,
+    sdrbrightness = 1,
+    sdrsaturation = 1.2,
+})
+
+-- Right ultrawide monitor
+hl.monitor({
+    output = "DP-3",
+    mode = "2560x1080@200.01Hz",
+    position = "4480x0",
+    scale = 1,
+    cm = "auto",
+    bitdepth = 8,
+})
+hl.window_rule({
+    name = "ats-triple-monitor",
+    match = { class = "^steam_app_270880$" },
+    monitor = "HDMI-A-1",
+    float = true,
+    size = { 7040, 1440 },
+    move = { 0, 0 },
+    border_size = 0,
+    rounding = 0,
+    decorate = false,
+    no_shadow = true,
+    no_max_size = true,
+})
+local function resize_ats()
+    local target = "class:steam_app_270880"
+
+    hl.dispatch(hl.dsp.window.resize({
+        window = target,
+        x = 7040,
+        y = 1440,
+        relative = false,
+    }))
+
+    hl.dispatch(hl.dsp.window.move({
+        window = target,
+        x = 0,
+        y = 0,
+        relative = false,
+    }))
+end
+
+hl.on("window.open", function(w)
+    if w and w.class == "steam_app_270880" then
+        hl.timer(resize_ats, {
+            timeout = 10000,
+            type = "oneshot",
+        })
+    end
+end)
+
+hl.bind("SUPER + SHIFT + F1", resize_ats)
+
+
+
+--END TRIPLE MONITOR SETUP
+
+
 ---------------------
 ---- MY PROGRAMS ----
 ---------------------
 
 -- Set programs that you use
 local terminal = "ghostty"
-local fileManager = "dolphin"
+local fileManager = "Yazi File Manager"
 local menu = "rofi -modi drun,run,filebrowser,recursivebrowser -show drun"
 
 -------------------
