@@ -15,5 +15,16 @@
         "layer": "top",
         "mode": "dock",
         "include": ["~/.config/waybar/base.jsonc"]
-    }
+    },
+    {
+        "name": "gaming-bar",
+        "output": "HDMI-A-r",
+        // "layer": "overlay",
+        // "mode": "overlay", 
+	"layer": "top",
+        "mode": "dock",
+
+        "include": ["~/.config/waybar/base.jsonc"]
+    },
+ 
 ]
